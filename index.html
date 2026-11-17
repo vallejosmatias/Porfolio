@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matías Vallejos — Diseño, video e IA para marcas</title>
-<meta name="description" content="Diseñador y creador de contenido en Buenos Aires. Reels, comerciales con IA, influencers virtuales y landing pages para marcas que quieren verse más profesionales.">
-<meta property="og:title" content="Matías Vallejos — Diseño, video e IA">
-<meta property="og:description" content="Reels, comerciales con IA, influencers virtuales y landings para marcas.">
+<title>Valle Motion — Motion y diseño para marcas</title>
+<meta name="description" content="Estudio de motion y diseño en Buenos Aires, por Matías Vallejos. Reels, logos animados, motion flyers, diseño para redes, contenido con IA, landings y automatizaciones.">
+<meta property="og:title" content="Valle Motion — Tu marca, en movimiento.">
+<meta property="og:description" content="Motion graphics, diseño para marcas e IA aplicada. Por Matías Vallejos.">
 <meta property="og:image" content="https://matias-vallejos-portfolio.netlify.app/assets/img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -183,11 +183,15 @@ h1,h2,h3{font-family:var(--h);line-height:1.02;letter-spacing:-.025em}
 .link:hover svg{transform:translateX(4px)}
 
 /* services */
-.services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.services{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.svc{grid-column:span 2}.svc.main{grid-column:span 3}
+.svc .tier{position:absolute;top:26px;right:22px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:99px;border:1px solid rgba(200,255,61,.35);color:var(--lime)}
+.svc .tier.new{background:var(--lime);color:var(--lime-ink)}
 .svc{padding:28px 24px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);transition:.3s;position:relative;overflow:hidden}
 .svc::before{content:"";position:absolute;inset:auto -40% -60% auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(200,255,61,.18),transparent 70%);opacity:0;transition:.4s}
 .svc:hover{border-color:rgba(200,255,61,.35);transform:translateY(-4px)}
 .svc:hover::before{opacity:1}
+.svc.main h3{font-size:28px}
 .svc .n{font-family:var(--h);font-size:14px;color:var(--lime);font-weight:700}
 .svc h3{font-size:23px;margin:34px 0 10px}
 .svc p{color:var(--mute);font-size:14.5px}
@@ -255,11 +259,47 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
 .rv.in{opacity:1;transform:none}
 
+/* punto lima */
+.pt{color:var(--lime)}
+.logo b{display:inline-block;animation:dotpop .5s cubic-bezier(.34,1.56,.64,1) .3s both}
+@keyframes dotpop{from{transform:scale(0)}to{transform:scale(1)}}
+
+/* spotlight on hover (sigue al mouse) */
+.spot{--mx:50%;--my:50%}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(420px circle at var(--mx) var(--my),rgba(139,92,246,.16),transparent 45%)}
+.spot:hover::after{opacity:1}
+.card{position:relative}
+
+/* reel animado de marca (motion hecho en código) */
+.vm{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;
+  background:radial-gradient(90% 45% at 50% 0%,#2a1570,transparent 70%),var(--bg);font-family:var(--h)}
+.vm > *{position:absolute}
+.vm-head{top:26px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:12px;letter-spacing:.01em;z-index:3}
+.vm-head > *{position:static}
+.vm-rec{font-family:var(--b);font-size:9px;letter-spacing:.2em;color:var(--mute);display:flex;align-items:center;gap:5px}
+.vm-rec i{position:static;width:6px;height:6px;border-radius:50%;background:#ff3b5c;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.vm-bar{left:20px;right:20px;bottom:22px;height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.vm-bar i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--lime);transform-origin:left}
+.vm-big{left:0;right:0;text-align:center;font-weight:800;letter-spacing:-.04em;line-height:.9}
+.vm-word{display:inline-block;position:relative}
+.vm-o{color:transparent;-webkit-text-stroke:1.5px var(--text)}
+.vm-list{left:24px;right:20px;top:31%;display:flex;flex-direction:column;gap:6px}
+.vm-list > *{position:relative;font-weight:800;font-size:44px;letter-spacing:-.035em;line-height:1}
+.vm-label{font-family:var(--b);font-weight:800;font-size:10px;letter-spacing:.22em;color:var(--lime);text-transform:uppercase}
+.vm-pill{font-family:var(--b);font-weight:700;font-size:12px;padding:6px 12px;border-radius:99px;background:var(--lime);color:var(--lime-ink)}
+.vm-frog{left:50%;top:21%;width:46%;aspect-ratio:1;margin-left:-23%;border-radius:50%;overflow:hidden;
+  box-shadow:0 0 0 2px rgba(200,255,61,.7),0 0 60px -6px rgba(200,255,61,.45)}
+.vm-frog img{position:static;width:100%;height:100%;object-fit:cover}
+.vm-bg{right:-10px;bottom:60px;font-weight:800;font-size:120px;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);letter-spacing:-.04em}
+
 @media (max-width:1000px){
   .hero .wrap{grid-template-columns:1fr;gap:48px}
   .phone-wrap{order:2}
   .float-tag.t1{left:-30px}.float-tag.t2{left:-30px}.float-tag.t3{right:-24px}
   .services{grid-template-columns:1fr 1fr}
+  .svc,.svc.main{grid-column:span 1}
   .process{grid-template-columns:1fr 1fr;gap:28px}
   .about,.cgrid{grid-template-columns:1fr}
   .studio{grid-template-columns:1fr}
@@ -295,11 +335,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="#inicio" class="logo">MATÍAS VALLEJOS<b>.</b></a>
+    <a href="#inicio" class="logo">VALLE MOTION<b>.</b></a>
     <nav class="nav-links">
-      <a href="#influencer">Influencer IA</a>
-      <a href="#proyectos">Proyectos</a>
+      <a href="#proyectos">Trabajos</a>
       <a href="#servicios">Servicios</a>
+      <a href="#rana">La rana</a>
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -308,9 +348,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </div>
 </header>
 <div class="mobile-menu" id="mmenu">
-  <a href="#influencer">Influencer IA</a>
-  <a href="#proyectos">Proyectos</a>
+  <a href="#proyectos">Trabajos</a>
   <a href="#servicios">Servicios</a>
+  <a href="#rana">La rana</a>
   <a href="#sobre-mi">Sobre mí</a>
   <a href="#contacto">Contacto</a>
   <a class="btn btn-lime" href="https://wa.me/5491153382624?text=Hola%20Mat%C3%ADas%2C%20vi%20tu%20portfolio%20y%20quiero%20consultarte%20por%20un%20proyecto." target="_blank" rel="noopener">Escribime por WhatsApp</a>
@@ -326,9 +366,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         <span class="chip">📍 Buenos Aires, Argentina</span>
         <span class="chip">Trabajo remoto · LATAM</span>
       </div>
-      <div class="eyebrow">Diseñador · Creador de contenido · IA</div>
-      <h1>Creo contenido que hace que tu marca se vea <span class="rot" id="rot">profesional.</span></h1>
-      <p class="lead">Soy Matías. Combino diseño, video, animación, inteligencia artificial y desarrollo web para crear reels, comerciales, influencers virtuales y landings que ayudan a marcas de nicho a comunicar mejor.</p>
+      <div class="eyebrow">Motion · Diseño · IA aplicada</div>
+      <h1>Creo contenido que hace que tu marca se vea <span class="rot" id="rot">premium</span><span class="pt">.</span></h1>
+      <p class="lead">Valle Motion es un estudio de motion y diseño. Animamos marcas con reels, logos animados, motion flyers y comerciales, y usamos la IA cuando suma. La rana lo presenta y yo, Matías, lo hago.</p>
       <div class="hero-cta">
         <a class="btn btn-lime" href="#contacto">Quiero mi contenido
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -337,22 +377,42 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <div class="stats">
         <div class="stat"><strong data-count="3" data-prefix="+">+3</strong><span>años creando contenido</span></div>
         <div class="stat"><strong data-count="20" data-prefix="+">+20</strong><span>proyectos digitales</span></div>
-        <div class="stat"><strong>IA</strong><span>aplicada a cada pieza</span></div>
-        <div class="stat"><strong>360°</strong><span>idea, diseño, video y web</span></div>
+        <div class="stat"><strong>360°</strong><span>idea, diseño, motion y web</span></div>
+        <div class="stat"><strong>24 h</strong><span>respuesta con idea y presupuesto</span></div>
       </div>
     </div>
     <div class="phone-wrap">
       <div class="phone">
         <div class="notch"></div>
-        <video id="heroVid" src="assets/video/reel-influencer.mp4" poster="assets/img/reel-influencer-poster.jpg" autoplay muted loop playsinline></video>
-        <button class="sound" id="heroSound" aria-label="Activar sonido">
-          <svg id="icoMute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
-          <svg id="icoSound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
-        </button>
+        <!-- Reel de marca animado en código: logo, servicios y cierre con la rana -->
+        <div class="vm" data-dur="10" role="img" aria-label="Animación de Valle Motion: logo, servicios y la rana">
+          <div class="vm-head"><span>VALLE MOTION<span class="pt">.</span></span><span class="vm-rec"><i></i>REC</span></div>
+          <!-- Escena 1: logo -->
+          <div class="vm-big" style="top:36%;font-size:66px">
+            <div class="vm-word" data-t="0.2,3.1" data-fx="up">VALLE</div><br>
+            <div class="vm-word vm-o" data-t="0.45,3.1" data-fx="up">MOTION</div><div class="vm-word pt" data-t="1.1,3.1" data-fx="pop">.</div>
+          </div>
+          <div class="vm-big" style="top:62%;font-family:var(--b);font-size:11px;font-weight:700;letter-spacing:.3em;color:var(--mute)" data-t="1.4,3.1" data-fx="fade">ESTUDIO DE MOTION DESIGN</div>
+          <!-- Escena 2: servicios -->
+          <div class="vm-bg" data-t="3.4,6.6" data-fx="fade">MOVE</div>
+          <div class="vm-label" style="left:24px;top:24%" data-t="3.4,6.6" data-fx="fade">Qué hacemos</div>
+          <div class="vm-list">
+            <div data-t="3.55,6.6" data-fx="up">Motion<span class="pt">.</span></div>
+            <div data-t="3.85,6.6" data-fx="up">Diseño.</div>
+            <div data-t="4.15,6.6" data-fx="up">IA aplicada.</div>
+            <div data-t="4.45,6.6" data-fx="up" style="color:var(--mute)">Web.</div>
+          </div>
+          <div class="vm-pill" style="left:24px;top:68%" data-t="5,6.6" data-fx="pop">+ Automatizaciones</div>
+          <!-- Escena 3: la rana -->
+          <div class="vm-frog" data-t="6.9,9.8" data-fx="pop"><img src="assets/img/rana-retrato.webp" alt=""></div>
+          <div class="vm-big" style="top:57%;font-size:34px;line-height:1" data-t="7.3,9.8" data-fx="up">Tu marca, en<br><span style="position:static;color:var(--lime)">movimiento</span><span style="position:static" class="pt">.</span></div>
+          <div class="vm-big" style="top:75%;font-family:var(--b);font-size:11px;font-weight:600;color:var(--mute)" data-t="7.9,9.8" data-fx="fade">por Matías Vallejos</div>
+          <div class="vm-bar"><i data-fx="progress"></i></div>
+        </div>
       </div>
-      <div class="float-tag t1">🎬 Reel <em>100% IA</em></div>
-      <div class="float-tag t2">✨ Influencer <em>virtual</em></div>
-      <div class="float-tag t3">⚡ Higgsfield</div>
+      <div class="float-tag t1">Motion <em>graphics</em></div>
+      <div class="float-tag t2">Logo <em>animado</em></div>
+      <div class="float-tag t3">After + <em>IA</em></div>
     </div>
   </div>
 </section>
@@ -360,11 +420,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <!-- TOOLS -->
 <div class="marquee" aria-label="Herramientas">
   <div class="track" id="track">
-    <div class="tool"><img src="assets/img/tools/photoshop.svg" alt="">Photoshop</div>
-    <div class="tool"><img src="assets/img/tools/illustrator.svg" alt="">Illustrator</div>
-    <div class="tool"><img src="assets/img/tools/premiere.svg" alt="">Premiere Pro</div>
     <div class="tool"><img src="assets/img/tools/after-effects.svg" alt="">After Effects</div>
+    <div class="tool"><img src="assets/img/tools/premiere.svg" alt="">Premiere Pro</div>
+    <div class="tool"><img src="assets/img/tools/illustrator.svg" alt="">Illustrator</div>
+    <div class="tool"><img src="assets/img/tools/photoshop.svg" alt="">Photoshop</div>
     <div class="tool"><img src="assets/img/tools/higgsfield.png" alt="">Higgsfield</div>
+    <div class="tool"><img src="assets/img/tools/n8n.svg" alt="">n8n</div>
     <div class="tool"><img src="assets/img/tools/claude.svg" alt="">Claude</div>
     <div class="tool"><img src="assets/img/tools/openai_dark.svg" alt="">OpenAI</div>
     <div class="tool"><img src="assets/img/tools/freepik.jpg" alt="">Freepik</div>
@@ -373,80 +434,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </div>
 </div>
 
-<!-- INFLUENCER IA CASE -->
-<section class="sec case" id="influencer">
-  <div class="wrap">
-    <div class="head rv">
-      <div>
-        <span class="case-badge">★ Caso destacado · Valle Motion AI</span>
-        <h2>De una foto a un <span class="lime">influencer</span> que se mueve, baila y viaja.</h2>
-      </div>
-      <p>Diseño el personaje con IA, armo su identidad visual y le doy movimiento con Higgsfield. Sin cámara, sin estudio, sin límites: el mismo personaje en cualquier escenario.</p>
-    </div>
-
-    <div class="char-tabs rv" role="tablist">
-      <button class="char-tab active" data-char="rana" role="tab"><img src="assets/img/rana-retrato.webp" alt="">La Rana</button>
-      <button class="char-tab" data-char="sapo" role="tab"><img src="assets/img/sapo-azul-video-poster.jpg" alt="">El Sapo</button>
-    </div>
-
-    <div class="studio rv">
-      <div class="panel photo-panel" id="photoPanel">
-        <span class="panel-label">01 · La foto</span>
-        <img id="charPhoto" src="assets/img/rana-sheet.webp" alt="Personaje rana: retrato y cuerpo completo">
-      </div>
-      <div class="panel video-panel">
-        <span class="panel-label l">02 · El movimiento</span>
-        <video id="charVideo" src="assets/video/rana-baile.mp4" poster="assets/img/rana-baile-poster.jpg" muted loop playsinline preload="metadata"></video>
-      </div>
-    </div>
-    <div class="variants rv" id="variants"></div>
-
-    <div class="studio-steps rv">
-      <div class="sstep"><b>PASO 01</b><h4>Diseñás tu influencer</h4><p>Personalidad, estilo, ropa y accesorios. Creo el retrato y la hoja de personaje para que siempre sea el mismo.</p></div>
-      <div class="sstep"><b>PASO 02</b><h4>Le damos movimiento</h4><p>Control de movimiento: le pasás un baile o una acción y la IA la copia paso a paso.</p></div>
-      <div class="sstep"><b>PASO 03</b><h4>Lo hacés viral</h4><p>Reels, TikTok y Shorts listos para publicar, con edición, textos y música.</p></div>
-    </div>
-
-    <div class="eps">
-      <div class="ep rv" data-video="assets/video/reel-influencer.mp4" data-cap="EP 01 · ¿Y si tu próximo influencer no existe?">
-        <video src="assets/video/reel-influencer.mp4" poster="assets/img/reel-influencer-poster.jpg" muted loop playsinline preload="none" class="autoview"></video>
-        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>
-        <div class="meta"><small>EP 01</small><h4>¿Y si tu próximo influencer no existe?</h4></div>
-      </div>
-      <div class="ep rv" data-video="assets/video/ep02-baile.mp4" data-cap="EP 02 · Este sapo no sabe bailar… pero la IA sí">
-        <video src="assets/video/ep02-baile.mp4" poster="assets/img/ep02-baile-poster.jpg" muted loop playsinline preload="none" class="autoview"></video>
-        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>
-        <div class="meta"><small>EP 02</small><h4>Este sapo no sabe bailar… pero la IA sí</h4></div>
-      </div>
-      <div class="ep rv" data-video="assets/video/ep03-palacio.mp4" data-cap="EP 03 · De tu living al palacio">
-        <video src="assets/video/ep03-palacio.mp4" poster="assets/img/ep03-palacio-poster.jpg" muted loop playsinline preload="none" class="autoview"></video>
-        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>
-        <div class="meta"><small>EP 03</small><h4>De tu living al palacio</h4></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- PROJECTS -->
 <section class="sec" id="proyectos">
   <div class="wrap">
     <div class="head rv">
       <div>
         <div class="eyebrow">Portfolio</div>
-        <h2>Proyectos donde aporté valor.</h2>
+        <h2>Proyectos donde aporté valor<span class="pt">.</span></h2>
       </div>
       <div class="filters" id="filters">
         <button class="filter active" data-f="all">Todos</button>
-        <button class="filter" data-f="ia">IA</button>
-        <button class="filter" data-f="video">Video</button>
+        <button class="filter" data-f="motion">Motion y video</button>
         <button class="filter" data-f="diseno">Diseño</button>
         <button class="filter" data-f="web">Web</button>
+        <button class="filter" data-f="ia">IA</button>
       </div>
     </div>
 
     <div class="grid">
       <!-- Stoica -->
-      <article class="card wide rv" data-tags="ia video diseno">
+      <article class="card wide rv" data-tags="motion ia diseno">
         <div class="cover duo">
           <div data-video="assets/video/stoica-mixme.mp4" data-cap="Stoica Studio · GIGOT Mix.Me — comercial con IA">
             <video src="assets/video/stoica-mixme.mp4" poster="assets/img/stoica-mixme-poster.jpg" muted loop playsinline preload="none" class="autoview"></video>
@@ -460,15 +467,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
           </div>
         </div>
         <div class="body">
-          <span class="cat">Agencia de marketing · Comerciales con IA · Motion</span>
+          <span class="cat">Agencia de marketing · Comerciales · Motion + IA</span>
           <h3>Stoica Studio</h3>
-          <p>En Stoica Studio produzco comerciales y piezas para marcas de cosmética como GIGOT: producto, texturas y escenas generadas con IA, más edición, motion graphics y textos en After Effects. Comerciales de alto nivel sin set de filmación.</p>
-          <div class="tags"><span>Higgsfield</span><span>After Effects</span><span>Premiere</span><span>Dirección de arte</span><span>Reels 9:16</span></div>
+          <p>En Stoica Studio produzco comerciales y piezas para marcas de cosmética como GIGOT: edición, motion graphics y textos en After Effects sobre producto, texturas y escenas generadas con IA. Comerciales de alto nivel sin set de filmación.</p>
+          <div class="tags"><span>After Effects</span><span>Motion graphics</span><span>Premiere</span><span>Dirección de arte</span><span>Higgsfield</span><span>Reels 9:16</span></div>
         </div>
       </article>
 
       <!-- Wulop -->
-      <article class="card rv" data-tags="diseno video">
+      <article class="card rv" data-tags="diseno motion">
         <a class="cover type" style="--g:linear-gradient(135deg,#0b3b2e,#0e1f3d 55%,#1a103a)" href="https://www.instagram.com/wulopuruguay/" target="_blank" rel="noopener">
           <span class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@wulopuruguay</span>
           <span class="big">WULOP<br><span style="color:#7fd3ff">URUGUAY</span></span>
@@ -496,7 +503,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       </article>
 
       <!-- La Jefa -->
-      <article class="card rv" data-tags="diseno video">
+      <article class="card rv" data-tags="diseno motion">
         <div class="cover type" style="--g:linear-gradient(135deg,#b4235a,#5a1240 60%,#1a0b22)">
           <span class="big">LA<br>JEFA</span>
         </div>
@@ -520,6 +527,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
           <div class="tags"><span>Fusion 360</span><span>Modelado 3D</span><span>E-commerce</span></div>
         </div>
       </article>
+
+      <!-- Valle Motion (marca propia) -->
+      <article class="card wide rv" data-tags="motion diseno ia">
+        <div class="cover" style="aspect-ratio:21/9">
+          <div class="vm" data-dur="7" style="border-radius:0" role="img" aria-label="Logo animado de Valle Motion">
+            <div class="vm-head" style="top:22px;left:26px;right:26px"><span>VALLE MOTION<span class="pt">.</span></span><span class="vm-rec"><i></i>REC</span></div>
+            <div class="vm-bg" style="font-size:min(22vw,260px);bottom:-10px" data-t="0,6.8" data-fx="fade">MOTION</div>
+            <div class="vm-big" style="top:30%;font-size:clamp(40px,8vw,104px)">
+              <div class="vm-word" data-t="0.2,6.4" data-fx="up">VALLE</div> <div class="vm-word vm-o" data-t="0.45,6.4" data-fx="up">MOTION</div><div class="vm-word pt" data-t="1.1,6.4" data-fx="pop">.</div>
+            </div>
+            <div class="vm-big" style="top:66%;font-family:var(--b);font-size:12px;font-weight:700;letter-spacing:.3em;color:var(--mute)" data-t="1.5,6.4" data-fx="fade">MANUAL · LOGO ANIMADO · PERSONAJE</div>
+            <div class="vm-bar" style="left:26px;right:26px"><i data-fx="progress"></i></div>
+          </div>
+        </div>
+        <div class="body">
+          <span class="cat">Marca propia · Identidad · Motion</span>
+          <h3>Valle Motion</h3>
+          <p>Mi propio estudio, armado de punta a punta: manual de marca, sistema visual, el punto lima como firma, la rana como personaje y este logo animado. El mismo proceso que aplico a la marca de un cliente.</p>
+          <div class="tags"><span>Identidad visual</span><span>Logo animado</span><span>Personaje de marca</span><span>Manual de marca</span></div>
+          <a class="link" href="https://www.instagram.com/valle.motion/" target="_blank" rel="noopener">Ver @valle.motion <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -530,15 +559,70 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <div class="head rv">
       <div>
         <div class="eyebrow">Qué hago</div>
-        <h2>Servicios para construir presencia digital.</h2>
+        <h2>Servicios para que tu marca se mueva<span class="pt">.</span></h2>
       </div>
       <p>Podés contratar una pieza puntual o todo el proceso: desde la idea hasta el contenido publicado.</p>
     </div>
     <div class="services">
-      <div class="svc rv"><span class="n">01</span><h3>Influencers con IA</h3><p>Personajes virtuales para tu marca: diseño, hoja de personaje, movimiento y episodios para redes.</p></div>
-      <div class="svc rv"><span class="n">02</span><h3>Comerciales y reels</h3><p>Videos promocionales, motion graphics y reels con IA. Calidad de producción sin rodaje.</p></div>
-      <div class="svc rv"><span class="n">03</span><h3>Diseño para marcas</h3><p>Piezas gráficas, flyers, campañas y contenido comercial adaptado a cada nicho.</p></div>
-      <div class="svc rv"><span class="n">04</span><h3>Web y landing pages</h3><p>Landings para eventos, lanzamientos, marcas personales y portfolios. Rápidas y pensadas para vender.</p></div>
+      <div class="svc main rv"><span class="n">01</span><span class="tier">Principal</span><h3>Motion graphics y video</h3><p>Reels y comerciales, logos animados, motion flyers y tipografía cinética. Tu marca, en movimiento.</p></div>
+      <div class="svc main rv"><span class="n">02</span><span class="tier">Principal</span><h3>Diseño para marcas</h3><p>Piezas para redes, flyers, campañas, mini identidades y plantillas para que tu cuenta se vea siempre igual de bien.</p></div>
+      <div class="svc rv"><span class="n">03</span><h3>Contenido con IA</h3><p>Comerciales sin rodaje, producto en escena y personajes de marca con control de movimiento. Siempre con edición y motion encima.</p></div>
+      <div class="svc rv"><span class="n">04</span><h3>Web y landing pages</h3><p>Landings para eventos, lanzamientos y marcas personales, con WhatsApp a un clic.</p></div>
+      <div class="svc rv"><span class="n">05</span><span class="tier new">Nuevo</span><h3>Automatizaciones</h3><p>Flujos simples con n8n: formularios que avisan por WhatsApp, respuestas automáticas y pedidos que se cargan solos en una planilla.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LA RANA: PERSONAJE + IA -->
+<section class="sec case" id="rana">
+  <div class="wrap">
+    <div class="head rv">
+      <div>
+        <span class="case-badge">★ El personaje · La rana de Valle Motion</span>
+        <h2>Una rana presenta la marca. La IA la hace <span class="lime">moverse</span><span class="pt">.</span></h2>
+      </div>
+      <p>La rana es la cara de Valle Motion. La diseñé con IA, le armé vestuario y voz fijos, y la muevo con control de movimiento en Higgsfield. Encima va la edición y el motion. Lo mismo puedo hacer con un personaje para tu marca.</p>
+    </div>
+
+    <div class="char-tabs rv" role="tablist">
+      <button class="char-tab active" data-char="rana" role="tab"><img src="assets/img/rana-retrato.webp" alt="">La Rana</button>
+      <button class="char-tab" data-char="sapo" role="tab"><img src="assets/img/sapo-azul-video-poster.jpg" alt="">El Sapo</button>
+    </div>
+
+    <div class="studio rv">
+      <div class="panel photo-panel" id="photoPanel">
+        <span class="panel-label">01 · La foto</span>
+        <img id="charPhoto" src="assets/img/rana-sheet.webp" alt="Personaje rana: retrato y cuerpo completo">
+      </div>
+      <div class="panel video-panel">
+        <span class="panel-label l">02 · El movimiento</span>
+        <video id="charVideo" src="assets/video/rana-baile.mp4" poster="assets/img/rana-baile-poster.jpg" muted loop playsinline preload="metadata"></video>
+      </div>
+    </div>
+    <div class="variants rv" id="variants"></div>
+
+    <div class="studio-steps rv">
+      <div class="sstep"><b>PASO 01</b><h4>Diseñamos el personaje</h4><p>Personalidad, estilo, ropa y accesorios. Creo el retrato y la hoja de personaje para que siempre sea el mismo.</p></div>
+      <div class="sstep"><b>PASO 02</b><h4>Le damos movimiento</h4><p>Control de movimiento e imagen a video: le pasás un baile o una acción y el personaje la hace.</p></div>
+      <div class="sstep"><b>PASO 03</b><h4>Le ponemos la mano</h4><p>Edición, motion graphics, textos y música encima. Reels, TikTok y Shorts listos para publicar.</p></div>
+    </div>
+
+    <div class="eps">
+      <div class="ep rv" data-video="assets/video/reel-influencer.mp4" data-cap="EP 01 · ¿Y si tu próximo influencer no existe?">
+        <video src="assets/video/reel-influencer.mp4" poster="assets/img/reel-influencer-poster.jpg" muted loop playsinline preload="none" class="autoview"></video>
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>
+        <div class="meta"><small>EP 01</small><h4>¿Y si tu próximo influencer no existe?</h4></div>
+      </div>
+      <div class="ep rv" data-video="assets/video/ep02-baile.mp4" data-cap="EP 02 · Este sapo no sabe bailar… pero la IA sí">
+        <video src="assets/video/ep02-baile.mp4" poster="assets/img/ep02-baile-poster.jpg" muted loop playsinline preload="none" class="autoview"></video>
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>
+        <div class="meta"><small>EP 02</small><h4>Este sapo no sabe bailar… pero la IA sí</h4></div>
+      </div>
+      <div class="ep rv" data-video="assets/video/ep03-palacio.mp4" data-cap="EP 03 · De tu living al palacio">
+        <video src="assets/video/ep03-palacio.mp4" poster="assets/img/ep03-palacio-poster.jpg" muted loop playsinline preload="none" class="autoview"></video>
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>
+        <div class="meta"><small>EP 03</small><h4>De tu living al palacio</h4></div>
+      </div>
     </div>
   </div>
 </section>
@@ -549,13 +633,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <div class="head rv">
       <div>
         <div class="eyebrow">Cómo trabajo</div>
-        <h2>Del concepto a la pieza final.</h2>
+        <h2>Del concepto a la pieza final<span class="pt">.</span></h2>
       </div>
     </div>
     <div class="process">
       <div class="step rv"><b>01</b><h4>Entiendo la marca</h4><p>Objetivo, público, tono y el tipo de contenido que necesitás.</p></div>
       <div class="step rv"><b>02</b><h4>Defino la idea visual</h4><p>Una dirección estética clara para que cada pieza tenga intención.</p></div>
-      <div class="step rv"><b>03</b><h4>Produzco</h4><p>Diseño, edito, genero con IA o desarrollo la landing según el proyecto.</p></div>
+      <div class="step rv"><b>03</b><h4>Produzco</h4><p>Animo, diseño, genero con IA, armo la landing o automatizo, según el proyecto.</p></div>
       <div class="step rv"><b>04</b><h4>Optimizo y entrego</h4><p>Ajusto cada detalle para que quede profesional y listo para publicar.</p></div>
     </div>
   </div>
@@ -566,9 +650,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="wrap about">
     <div class="rv">
       <div class="eyebrow">Sobre mí</div>
-      <h2 style="font-size:clamp(34px,5vw,58px);font-weight:800;margin-top:14px">Perfil creativo con mirada técnica.</h2>
-      <p>Creo contenido digital para marcas, eventos y proyectos que necesitan una presencia visual más sólida. Mi diferencial es <strong>mezclar diseño, edición, animación, IA y desarrollo web</strong> en un mismo lugar.</p>
-      <p>Te acompaño desde la idea inicial hasta la pieza final: concepto, estética, guion visual, imágenes, video, landing y contenido para redes.</p>
+      <h2 style="font-size:clamp(34px,5vw,58px);font-weight:800;margin-top:14px">Detrás de la rana, estoy yo<span class="pt">.</span></h2>
+      <p>Soy Matías Vallejos, motion designer y diseñador en Buenos Aires. Hago comerciales para marcas de cosmética en Stoica Studio y, desde Valle Motion, ayudo a marcas chicas y medianas a <strong>verse y moverse como marcas grandes</strong>.</p>
+      <p>Animo en After Effects, diseño en Illustrator y Photoshop, uso la IA cuando acelera o abre una idea y estoy sumando n8n para automatizar lo repetitivo. Te acompaño desde la idea hasta la pieza publicada.</p>
+      <p class="logo" style="margin-top:22px;font-size:22px;color:var(--text)">MATÍAS VALLEJOS<b>.</b></p>
       <div class="niche">
         <span>Estética y cosmética</span><span>Eventos</span><span>Formación online</span><span>Productos digitales</span><span>Emprendimientos</span><span>Marcas personales</span>
       </div>
@@ -601,11 +686,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
           <h4>Armá tu consulta en 10 segundos</h4>
           <p>Elegí qué necesitás y te abro WhatsApp con el mensaje listo.</p>
           <div class="opts" id="opts">
-            <button type="button" class="opt" aria-pressed="false" data-v="un influencer con IA">🐸 Influencer IA</button>
-            <button type="button" class="opt" aria-pressed="false" data-v="reels / videos">🎬 Reels y video</button>
-            <button type="button" class="opt" aria-pressed="false" data-v="un comercial con IA">✨ Comercial con IA</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="motion graphics / reels">🎬 Motion y reels</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="un logo animado">✨ Logo animado</button>
             <button type="button" class="opt" aria-pressed="false" data-v="diseño para redes">🎨 Diseño para redes</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="un comercial o personaje con IA">🐸 Comercial o personaje con IA</button>
             <button type="button" class="opt" aria-pressed="false" data-v="una landing page">💻 Landing page</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="una automatización">⚙️ Automatización</button>
           </div>
           <label for="brand">Tu marca o proyecto (opcional)</label>
           <input id="brand" type="text" placeholder="Ej: mi marca de cosmética" autocomplete="off">
@@ -622,8 +708,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr"></span> Matías Vallejos · Valle Motion</span>
-    <span>Diseño · Video · IA · Web — Buenos Aires</span>
+    <span>© <span id="yr"></span> Valle Motion<span class="pt">.</span> · por Matías Vallejos</span>
+    <span>Motion · Diseño · IA aplicada — Buenos Aires</span>
   </div>
 </footer>
 
@@ -656,7 +742,7 @@ const cg = document.getElementById('cglow');
 if (matchMedia('(pointer:fine)').matches) addEventListener('pointermove', e => { cg.style.left = e.clientX + 'px'; cg.style.top = e.clientY + 'px'; });
 
 // rotating word
-const words = ['profesional.', 'diferente.', 'viral.', 'premium.'];
+const words = ['premium', 'diferente', 'memorable', 'profesional'];
 const rot = document.getElementById('rot'); let wi = 0;
 if (!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(() => {
   wi = (wi + 1) % words.length;
@@ -665,15 +751,6 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(() => {
     rot.animate([{opacity:0, transform:'translateY(12px)'},{opacity:1, transform:'translateY(0)'}], {duration:260, fill:'forwards'});
   };
 }, 2600);
-
-// hero sound
-const hv = document.getElementById('heroVid'), hs = document.getElementById('heroSound');
-hs.addEventListener('click', () => {
-  hv.muted = !hv.muted; if (!hv.muted) { hv.currentTime = 0; hv.play(); }
-  document.getElementById('icoMute').style.display = hv.muted ? '' : 'none';
-  document.getElementById('icoSound').style.display = hv.muted ? 'none' : '';
-  hs.setAttribute('aria-label', hv.muted ? 'Activar sonido' : 'Silenciar');
-});
 
 // reveal + process line + counters
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
@@ -719,7 +796,7 @@ const lb = document.getElementById('lb'), lbv = document.getElementById('lbVid')
 function openLB(src, cap) { lbv.src = src; lbc.textContent = cap || ''; lb.classList.add('open'); lbv.muted = false; lbv.play().catch(()=>{}); document.body.style.overflow = 'hidden'; }
 function closeLB() { lb.classList.remove('open'); lbv.pause(); lbv.removeAttribute('src'); lbv.load(); document.body.style.overflow = ''; }
 document.querySelectorAll('[data-video]').forEach(el => el.addEventListener('click', () => openLB(el.dataset.video, el.dataset.cap)));
-cvid.addEventListener('click', () => openLB(cvid.src, 'Influencer IA · Valle Motion'));
+cvid.addEventListener('click', () => openLB(cvid.src, 'La rana · Valle Motion'));
 cvid.style.cursor = 'pointer';
 document.getElementById('lbClose').addEventListener('click', closeLB);
 lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
@@ -746,6 +823,39 @@ const upd = () => prev.textContent = '“' + msg() + '”';
 opts.addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b) return; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); upd(); });
 brand.addEventListener('input', upd); upd();
 document.getElementById('builder').addEventListener('submit', e => { e.preventDefault(); open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg()), '_blank', 'noopener'); });
+
+// motion de marca: anima cada [data-t="entra,sale"] dentro de .vm en loop
+const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const EO = 'cubic-bezier(.22,1,.36,1)', POP = 'cubic-bezier(.34,1.56,.64,1)';
+document.querySelectorAll('.vm').forEach(vm => {
+  const T = +vm.dataset.dur * 1000;
+  if (RM) return;
+  vm.querySelectorAll('[data-t]').forEach(el => {
+    const [a, b] = el.dataset.t.split(',').map(x => +x * 1000), fx = el.dataset.fx;
+    const hid = fx === 'pop' ? {opacity:0, transform:'scale(0)'} : fx === 'fade' ? {opacity:0} : {opacity:0, transform:'translateY(40%)', filter:'blur(6px)'};
+    const vis = fx === 'pop' ? {opacity:1, transform:'scale(1)'} : fx === 'fade' ? {opacity:1} : {opacity:1, transform:'translateY(0)', filter:'blur(0)'};
+    const out = (fx === 'fade' || fx === 'pop') ? {opacity:0} : {opacity:0, transform:'translateY(-30%)', filter:'blur(4px)'};
+    const k = (o, f, e) => Object.assign({offset:o, easing:e || 'linear'}, f);
+    const inEnd = Math.min(a + (fx === 'pop' ? 260 : 450), b);
+    const outEnd = Math.min(b + 260, T);
+    const frames = [k(0, hid)];
+    if (a > 0) frames.push(k(a / T, hid, fx === 'pop' ? POP : EO)); else frames[0].easing = fx === 'pop' ? POP : EO;
+    frames.push(k(inEnd / T, vis), k(b / T, vis, 'ease-in'), k(outEnd / T, out));
+    if (outEnd < T) frames.push(k(1, out));
+    el.animate(frames, {duration:T, iterations:Infinity});
+  });
+  vm.querySelectorAll('[data-fx="progress"]').forEach(el => el.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}], {duration:T, iterations:Infinity}));
+});
+
+// spotlight: la luz sigue al mouse dentro de tarjetas y servicios
+document.querySelectorAll('.card, .svc').forEach(el => {
+  el.classList.add('spot');
+  el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+});
 
 // duplicate marquee for seamless loop
 const tr = document.getElementById('track'); tr.innerHTML += tr.innerHTML;
