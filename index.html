@@ -138,6 +138,25 @@ h1,h2,h3{font-family:var(--h);line-height:1.02;letter-spacing:-.025em}
 .variant{font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
 .variant.active{border-color:var(--lime);color:var(--lime)}
 
+/* la rana en el centro, sus proyectos alrededor; la rana mira al mouse */
+.rana-hub{display:grid;grid-template-columns:1fr minmax(300px,440px) 1fr;align-items:center;gap:20px;margin:6px 0 70px}
+.orbit{display:flex;flex-direction:column}
+.orbit .ep{width:170px}
+.orbit .ep + .ep{margin-top:-70px}
+.orbit.l .ep:nth-child(1){align-self:flex-start;rotate:-4deg}
+.orbit.l .ep:nth-child(2){align-self:flex-end;rotate:3deg}
+.orbit.r .ep:nth-child(1){align-self:flex-end;rotate:4deg}
+.orbit.r .ep:nth-child(2){align-self:flex-start;rotate:-3deg}
+.orbit .ep{transition:rotate .35s ease,scale .35s ease,box-shadow .35s ease,opacity .8s ease,transform .8s ease}
+.orbit .ep:hover{rotate:0deg;scale:1.05;z-index:3;box-shadow:0 0 0 2px var(--lime),0 30px 60px -20px rgba(0,0,0,.8)}
+.orbit .ep .meta{padding:12px}
+.orbit .ep .meta h4{font-size:15px;line-height:1.2}
+.orbit .ep .play{top:10px;right:10px;width:34px;height:34px}
+.rana-big{position:relative;aspect-ratio:1}
+.rana-big::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(200,255,61,.16),transparent);filter:blur(10px)}
+.rana-face{position:absolute;inset:0;background-repeat:no-repeat;background-size:800% 600%;transform-origin:50% 85%;will-change:transform;
+  -webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent)}
+
 .eps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
 .ep{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:9/16;background:#000;border:1px solid var(--line);cursor:pointer}
 .ep video,.ep img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
@@ -303,6 +322,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   .process{grid-template-columns:1fr 1fr;gap:28px}
   .about,.cgrid{grid-template-columns:1fr}
   .studio{grid-template-columns:1fr}
+  .rana-hub{grid-template-columns:1fr 1fr;gap:16px}
+  .rana-big{grid-column:1/-1;order:-1;width:min(100%,380px);margin:0 auto -10px;touch-action:pan-y}
+  .orbit .ep{width:100%;rotate:0deg!important;align-self:stretch!important}
+  .orbit .ep + .ep{margin-top:16px}
 }
 @media (max-width:1000px){
   .nav-links,.nav .btn{display:none}
@@ -584,6 +607,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <p>La rana es la cara de Valle Motion. La diseñé con IA, le armé vestuario y voz fijos, y la muevo con control de movimiento en Higgsfield. Encima va la edición y el motion. Lo mismo puedo hacer con un personaje para tu marca.</p>
     </div>
 
+    <div class="rana-hub">
+      <div class="orbit l">
+        <div class="ep rv" data-video="assets/video/reel-influencer.mp4" data-cap="EP 01 · ¿Y si tu próximo influencer no existe?">
+          <video src="assets/video/reel-influencer.mp4" poster="assets/img/reel-influencer-poster.jpg" muted loop playsinline preload="none" class="autoview"></video>
+          <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>
+          <div class="meta"><small>EP 01</small><h4>¿Y si tu próximo influencer no existe?</h4></div>
+        </div>
+        <div class="ep rv" data-video="assets/video/rana-baile.mp4" data-cap="La rana baila · control de movimiento">
+          <video src="assets/video/rana-baile.mp4" poster="assets/img/rana-baile-poster.jpg" muted loop playsinline preload="none" class="autoview"></video>
+          <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>
+          <div class="meta"><small>EXTRA</small><h4>La rana baila</h4></div>
+        </div>
+      </div>
+      <div class="rana-big" id="ranaBig" role="img" aria-label="La rana de Valle Motion, que mira hacia el mouse">
+        <div class="rana-face" id="ranaFace"></div>
+      </div>
+      <div class="orbit r">
+        <div class="ep rv" data-video="assets/video/ep02-baile.mp4" data-cap="EP 02 · Este sapo no sabe bailar… pero la IA sí">
+          <video src="assets/video/ep02-baile.mp4" poster="assets/img/ep02-baile-poster.jpg" muted loop playsinline preload="none" class="autoview"></video>
+          <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>
+          <div class="meta"><small>EP 02</small><h4>Este sapo no sabe bailar… pero la IA sí</h4></div>
+        </div>
+        <div class="ep rv" data-video="assets/video/ep03-palacio.mp4" data-cap="EP 03 · De tu living al palacio">
+          <video src="assets/video/ep03-palacio.mp4" poster="assets/img/ep03-palacio-poster.jpg" muted loop playsinline preload="none" class="autoview"></video>
+          <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>
+          <div class="meta"><small>EP 03</small><h4>De tu living al palacio</h4></div>
+        </div>
+      </div>
+    </div>
+
     <div class="char-tabs rv" role="tablist">
       <button class="char-tab active" data-char="rana" role="tab"><img src="assets/img/rana-retrato.webp" alt="">La Rana</button>
       <button class="char-tab" data-char="sapo" role="tab"><img src="assets/img/sapo-azul-video-poster.jpg" alt="">El Sapo</button>
@@ -607,23 +660,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <div class="sstep"><b>PASO 03</b><h4>Le ponemos la mano</h4><p>Edición, motion graphics, textos y música encima. Reels, TikTok y Shorts listos para publicar.</p></div>
     </div>
 
-    <div class="eps">
-      <div class="ep rv" data-video="assets/video/reel-influencer.mp4" data-cap="EP 01 · ¿Y si tu próximo influencer no existe?">
-        <video src="assets/video/reel-influencer.mp4" poster="assets/img/reel-influencer-poster.jpg" muted loop playsinline preload="none" class="autoview"></video>
-        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>
-        <div class="meta"><small>EP 01</small><h4>¿Y si tu próximo influencer no existe?</h4></div>
-      </div>
-      <div class="ep rv" data-video="assets/video/ep02-baile.mp4" data-cap="EP 02 · Este sapo no sabe bailar… pero la IA sí">
-        <video src="assets/video/ep02-baile.mp4" poster="assets/img/ep02-baile-poster.jpg" muted loop playsinline preload="none" class="autoview"></video>
-        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>
-        <div class="meta"><small>EP 02</small><h4>Este sapo no sabe bailar… pero la IA sí</h4></div>
-      </div>
-      <div class="ep rv" data-video="assets/video/ep03-palacio.mp4" data-cap="EP 03 · De tu living al palacio">
-        <video src="assets/video/ep03-palacio.mp4" poster="assets/img/ep03-palacio-poster.jpg" muted loop playsinline preload="none" class="autoview"></video>
-        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>
-        <div class="meta"><small>EP 03</small><h4>De tu living al palacio</h4></div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -859,6 +895,39 @@ document.querySelectorAll('.card, .svc').forEach(el => {
 
 // duplicate marquee for seamless loop
 const tr = document.getElementById('track'); tr.innerHTML += tr.innerHTML;
+// la rana mira al mouse: el mouse elige el cuadro del giro de cabeza
+(() => {
+  const stage = document.getElementById('ranaBig'), face = document.getElementById('ranaFace');
+  if (!stage) return;
+  const COLS = 8, ROWS = 6, N = 48, FRONT = 19, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let tx = 0, ty = 0, x = 0, y = 0, last = -1, lastInput = 0, visible = false, loaded = false, raf = 0, prev = 0;
+  const aim = (cx, cy) => {
+    const r = stage.getBoundingClientRect();
+    const mx = r.left + r.width / 2, dx = cx - mx;
+    tx = Math.max(-1, Math.min(1, dx / Math.max(160, (dx < 0 ? mx : innerWidth - mx) * .9)));
+    ty = Math.max(-1, Math.min(1, (cy - (r.top + r.height * .4)) / (innerHeight * .5)));
+    lastInput = performance.now();
+  };
+  addEventListener('pointermove', e => { if (visible && e.pointerType === 'mouse') aim(e.clientX, e.clientY); }, {passive:true});
+  stage.addEventListener('pointerdown', e => aim(e.clientX, e.clientY));
+  stage.addEventListener('touchmove', e => { const t = e.touches[0]; aim(t.clientX, t.clientY); }, {passive:true});
+  const draw = t => {
+    if (!still && t - lastInput > 3000) { tx = Math.sin(t / 1400) * .85; ty = Math.sin(t / 2300) * .25; }
+    const k = 1 - Math.pow(.88, Math.min(t - (prev || t), 500) / 16.7); prev = t;
+    x += (tx - x) * k; y += (ty - y) * k;
+    // el giro del clip no es parejo: el cuadro 19 es el que mira de frente
+    const f = Math.round(x < 0 ? FRONT + x * (FRONT - 2) : FRONT + x * (N - 1 - FRONT));
+    if (f !== last) { last = f; face.style.backgroundPosition = `${(f % COLS) / (COLS - 1) * 100}% ${Math.floor(f / COLS) / (ROWS - 1) * 100}%`; }
+    face.style.transform = `rotate(${(-y * 4).toFixed(2)}deg) translateY(${(y * 6).toFixed(1)}px)`;
+    raf = visible ? requestAnimationFrame(draw) : (prev = 0);
+  };
+  new IntersectionObserver(es => es.forEach(e => {
+    visible = e.isIntersecting;
+    if (visible && !loaded) { loaded = true; face.style.backgroundImage = 'url(assets/img/rana-mira-sprite.webp)'; }
+    if (visible && !raf) raf = requestAnimationFrame(draw);
+  }), {rootMargin:'300px'}).observe(stage);
+})();
+
 </script>
 </body>
 </html>
